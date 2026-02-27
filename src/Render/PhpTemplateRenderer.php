@@ -1,6 +1,6 @@
 <?php
 
-namespace SeuNome\Ui\Render;
+namespace Go\Ui\Render;
 
 final class PhpTemplateRenderer
 {

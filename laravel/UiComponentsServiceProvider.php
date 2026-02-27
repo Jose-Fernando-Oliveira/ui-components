@@ -1,10 +1,10 @@
 <?php
 
-namespace SeuNome\Ui\Laravel;
+namespace Go\Ui\Laravel;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Blade;
-use SeuNome\Ui\UI;
+use Go\Ui\UI;
 
 final class UiComponentsServiceProvider extends ServiceProvider
 {
@@ -12,12 +12,10 @@ final class UiComponentsServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__ . '/../resources-laravel/config/ui-components.php', 'ui-components');
 
-        // Configurar temas no core
         $this->app->booted(function () {
             UI::setDefaultTheme(config('ui-components.theme', 'default'));
             UI::setAllowedThemes(config('ui-components.allowed_themes', ['default','clean','tailwind']));
 
-            // Resolver dinâmico (ex.: por usuário)
             $resolver = config('ui-components.resolver');
             if (is_callable($resolver)) {
                 UI::setThemeResolver($resolver);
@@ -27,7 +25,7 @@ final class UiComponentsServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Publicar assets (themes) para public/vendor/ui/themes/<theme>/
+        // Publicar assets por tema
         $this->publishes([
             __DIR__ . '/../public/themes' => public_path('vendor/ui/themes'),
         ], 'ui-components-assets');
@@ -37,16 +35,15 @@ final class UiComponentsServiceProvider extends ServiceProvider
             __DIR__ . '/../resources-laravel/config/ui-components.php' => config_path('ui-components.php'),
         ], 'ui-components-config');
 
-        // Carregar Blade views do pacote (para x-ui::...)
+        // Blade views do pacote (para <x-ui::...>)
         $this->loadViewsFrom(__DIR__ . '/../resources-laravel/views', 'ui');
 
-        // Blade directive @ui(...)
+        // Diretiva @ui('button', [...])
         Blade::directive('ui', function ($expression) {
-            // Uso: @ui('button', ['label'=>'Comprar','variant'=>'primary','theme'=>'clean'])
-            return "<?php echo \\SeuNome\\Ui\\Laravel\\Blade\\UiBladeDirectives::render{$expression}; ?>";
+            return "<?php echo \\Go\\Ui\\Laravel\\Blade\\UiBladeDirectives::render{$expression}; ?>";
         });
 
-        // Registrar Blade Component simples: <x-ui::button />
-        Blade::componentNamespace('SeuNome\\Ui\\Laravel\\View\\Components', 'ui');
+        // Namespace de components: <x-ui::button>
+        Blade::componentNamespace('Go\\Ui\\Laravel\\View\\Components', 'ui');
     }
 }

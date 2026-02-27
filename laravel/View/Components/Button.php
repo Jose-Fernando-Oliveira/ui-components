@@ -1,9 +1,9 @@
 <?php
 
-namespace SeuNome\Ui\Laravel\View\Components;
+namespace Go\Ui\Laravel\View\Components;
 
 use Illuminate\View\Component;
-use SeuNome\Ui\UI;
+use Go\Ui\UI;
 
 final class Button extends Component
 {
@@ -27,7 +27,7 @@ final class Button extends Component
         if (method_exists($btn, $this->variant)) $btn->{$this->variant}();
         if (method_exists($btn, $this->size)) $btn->{$this->size}();
 
-        foreach ($attrs as $k => $v) $btn->attr((string)$k, (string)$v);
+        $btn->attrs($attrs);
 
         return $btn->render();
     }

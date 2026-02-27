@@ -1,19 +1,20 @@
 <?php
 
-namespace SeuNome\Ui\Components;
+namespace Go\Ui\Components;
 
-use SeuNome\Ui\Render\PhpTemplateRenderer;
-use SeuNome\Ui\UI;
+use Go\Ui\Components\Concerns\HasAttributes;
+use Go\Ui\Render\PhpTemplateRenderer;
+use Go\Ui\UI;
 
 final class RadioButton
 {
+    use HasAttributes;
+
     private string $theme = 'default';
     private string $name;
     private string $value;
     private string $label;
-
     private bool $checked = false;
-    private array $attrs = [];
 
     public function __construct(string $name, string $value, string $label)
     {
@@ -24,12 +25,6 @@ final class RadioButton
 
     public function theme(string $theme): self { $this->theme = $theme; return $this; }
     public function checked(bool $checked = true): self { $this->checked = $checked; return $this; }
-
-    public function attr(string $key, string $value): self
-    {
-        $this->attrs[$key] = $value;
-        return $this;
-    }
 
     public function render(): string
     {
@@ -48,6 +43,6 @@ final class RadioButton
 
     public function __toString(): string
     {
-        try { return $this->render(); } catch (\Throwable $e) { return ''; }
+        try { return $this->render(); } catch (\Throwable) { return ''; }
     }
 }

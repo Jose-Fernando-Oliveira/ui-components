@@ -1,0 +1,65 @@
+/* ======================
+   Clean Theme (sharper)
+   ====================== */
+
+/* Buttons */
+.ui-btn-clean{
+  padding:.55rem .95rem;
+  border-radius:.35rem;
+  border:1px solid #e5e7eb;
+  background:#fff;
+  cursor:pointer;
+  line-height:1.1;
+}
+.ui-btn-clean--primary{background:#0ea5e9;color:#fff;border-color:#0ea5e9}
+.ui-btn-clean--secondary{background:#0f172a;color:#fff;border-color:#0f172a}
+.ui-btn-clean--danger{background:#ef4444;color:#fff;border-color:#ef4444}
+.ui-btn-clean--sm{font-size:.875rem;padding:.35rem .65rem}
+.ui-btn-clean--md{font-size:.95rem}
+.ui-btn-clean--lg{font-size:1.05rem;padding:.7rem 1.15rem}
+
+/* Radio */
+.ui-radio-clean{
+  display:inline-flex;
+  gap:.5rem;
+  align-items:center;
+  cursor:pointer;
+}
+.ui-radio-clean input{accent-color:#0ea5e9}
+
+/* Form */
+.ui-form-clean--card{
+  padding:1rem;
+  border:1px solid #e5e7eb;
+  border-radius:.5rem;
+  background:#fff;
+}
+
+/* Fields */
+.ui-field-clean{
+  display:flex;
+  flex-direction:column;
+  gap:.35rem;
+}
+.ui-label-clean{
+  font-size:.9rem;
+  font-weight:600;
+}
+.ui-required-clean{
+  color:#ef4444;
+  margin-left:.25rem;
+}
+.ui-input-clean{
+  border:1px solid #e5e7eb;
+  border-radius:.4rem;
+  padding:.55rem .7rem;
+}
+.ui-input-clean--error{border-color:#ef4444}
+.ui-hint-clean{
+  font-size:.8rem;
+  color:#64748b;
+}
+.ui-error-clean{
+  font-size:.8rem;
+  color:#ef4444;
+}

@@ -1,10 +1,12 @@
 <?php
 
-namespace SeuNome\Ui;
+namespace Go\Ui;
 
-use SeuNome\Ui\Components\Button;
-use SeuNome\Ui\Components\RadioButton;
-use SeuNome\Ui\Theme\ThemeManager;
+use Go\Ui\Components\Button;
+use Go\Ui\Components\Form;
+use Go\Ui\Components\Input;
+use Go\Ui\Components\RadioButton;
+use Go\Ui\Theme\ThemeManager;
 
 final class UI
 {
@@ -33,7 +35,7 @@ final class UI
         self::themes()->setResolver($resolver);
     }
 
-    /** Fixa tema (ex.: por request/página). Retorna a própria UI pra encadear. */
+    /** Fixa tema (ex.: por request/página). */
     public static function theme(?string $theme): self
     {
         self::themes()->forceTheme($theme);
@@ -56,10 +58,20 @@ final class UI
         return (new RadioButton($name, $value, $label))->theme(self::currentTheme());
     }
 
-    // helpers de paths
+    public static function form(): Form
+    {
+        return (new Form())->theme(self::currentTheme());
+    }
+
+    public static function input(string $name): Input
+    {
+        return (new Input($name))->theme(self::currentTheme());
+    }
+
+    // ===== Paths =====
     public static function themeComponentPath(string $theme, string $componentFile): string
     {
-        // /src/UI.php -> /resources/themes/<theme>/components/<file>
+        // src/UI.php => raiz do pacote => /resources/themes/<theme>/components/<file>
         return dirname(__DIR__) . "/resources/themes/{$theme}/components/{$componentFile}";
     }
 }

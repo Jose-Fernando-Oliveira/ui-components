@@ -1,10 +1,12 @@
 <?php
 $attrStr = '';
 foreach (($attrs ?? []) as $k => $v) {
-    $attrStr .= ' ' . htmlspecialchars($k) . '="' . htmlspecialchars($v) . '"';
+    if ($k === 'class') continue;
+    $attrStr .= ' ' . htmlspecialchars((string)$k) . '="' . htmlspecialchars((string)$v) . '"';
 }
 
-// Exemplo tailwind (pode trocar à vontade)
+$userClass = (string)($attrs['class'] ?? '');
+
 $base = "inline-flex items-center justify-center font-medium transition";
 $sizeMap = [
   'sm' => "px-3 py-1.5 text-sm rounded-md",
@@ -19,7 +21,8 @@ $variantMap = [
 ];
 
 $classes = trim($base . ' ' . ($sizeMap[$size] ?? $sizeMap['md']) . ' ' . ($variantMap[$variant] ?? $variantMap['default']));
+$class = trim($userClass . ' ' . $classes);
 ?>
-<button<?= $attrStr ?> class="<?= htmlspecialchars(trim(($attrs['class'] ?? '') . ' ' . $classes)) ?>">
-  <?= htmlspecialchars($label) ?>
+<button<?= $attrStr ?> class="<?= htmlspecialchars($class) ?>">
+  <?= htmlspecialchars((string)$label) ?>
 </button>

@@ -1,6 +1,6 @@
 <?php
 
-namespace SeuNome\Ui\Theme;
+namespace Go\Ui\Theme;
 
 final class ThemeManager
 {
@@ -22,7 +22,10 @@ final class ThemeManager
     /** @param string[] $themes */
     public function setAllowedThemes(array $themes): void
     {
-        $this->allowedThemes = array_values(array_unique($themes));
+        $this->allowedThemes = array_values(array_unique(array_filter($themes)));
+        if (!$this->allowedThemes) {
+            $this->allowedThemes = ['default'];
+        }
     }
 
     public function setResolver(?callable $resolver): void

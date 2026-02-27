@@ -1,17 +1,21 @@
 <?php
 $attrStr = '';
 foreach (($attrs ?? []) as $k => $v) {
-    $attrStr .= ' ' . htmlspecialchars($k) . '="' . htmlspecialchars($v) . '"';
+    if ($k === 'class') continue;
+    $attrStr .= ' ' . htmlspecialchars((string)$k) . '="' . htmlspecialchars((string)$v) . '"';
 }
-$id = ($attrs['id'] ?? ($name . '_' . $value));
+
+$id = (string)($attrs['id'] ?? ($name . '_' . $value));
+$userClass = (string)($attrs['class'] ?? '');
+$class = trim($userClass . ' ui-radio');
 ?>
-<label class="ui-radio">
+<label class="<?= htmlspecialchars($class) ?>">
   <input<?= $attrStr ?>
     id="<?= htmlspecialchars($id) ?>"
     type="radio"
-    name="<?= htmlspecialchars($name) ?>"
-    value="<?= htmlspecialchars($value) ?>"
-    <?= $checked ? 'checked' : '' ?>
+    name="<?= htmlspecialchars((string)$name) ?>"
+    value="<?= htmlspecialchars((string)$value) ?>"
+    <?= !empty($checked) ? 'checked' : '' ?>
   />
-  <span class="ui-radio__label"><?= htmlspecialchars($label) ?></span>
+  <span class="ui-radio__label"><?= htmlspecialchars((string)$label) ?></span>
 </label>

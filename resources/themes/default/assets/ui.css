@@ -1,4 +1,16 @@
-.ui-btn{padding:.6rem 1rem;border-radius:.75rem;border:1px solid #ddd;background:#fff;cursor:pointer}
+/* ======================
+   Default Theme (rounded)
+   ====================== */
+
+/* Buttons */
+.ui-btn{
+  padding:.6rem 1rem;
+  border-radius:.75rem;
+  border:1px solid #ddd;
+  background:#fff;
+  cursor:pointer;
+  line-height:1.1;
+}
 .ui-btn--primary{background:#2563eb;color:#fff;border-color:#2563eb}
 .ui-btn--secondary{background:#111827;color:#fff;border-color:#111827}
 .ui-btn--danger{background:#dc2626;color:#fff;border-color:#dc2626}
@@ -6,5 +18,68 @@
 .ui-btn--md{font-size:.95rem}
 .ui-btn--lg{font-size:1.05rem;padding:.75rem 1.25rem;border-radius:1rem}
 
-.ui-radio{display:inline-flex;gap:.5rem;align-items:center;cursor:pointer}
+/* Radio */
+.ui-radio{
+  display:inline-flex;
+  gap:.5rem;
+  align-items:center;
+  cursor:pointer;
+}
 .ui-radio input{accent-color:#2563eb}
+
+/* Form layouts */
+.ui-form--stack{
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+.ui-form--inline{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.75rem;
+  align-items:end;
+}
+.ui-form--horizontal .ui-field{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:.75rem;
+  align-items:center;
+}
+.ui-form--card{
+  padding:1rem;
+  border:1px solid #e5e7eb;
+  border-radius:1rem;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+
+/* Fields */
+.ui-field{
+  display:flex;
+  flex-direction:column;
+  gap:.35rem;
+}
+.ui-label{
+  font-size:.9rem;
+  font-weight:600;
+}
+.ui-required{
+  color:#dc2626;
+  margin-left:.25rem;
+}
+.ui-input{
+  border:1px solid #d1d5db;
+  border-radius:.75rem;
+  padding:.6rem .75rem;
+}
+.ui-input--error{border-color:#dc2626}
+.ui-hint{
+  font-size:.8rem;
+  color:#6b7280;
+}
+.ui-error{
+  font-size:.8rem;
+  color:#dc2626;
+}

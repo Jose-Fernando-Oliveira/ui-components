@@ -1,6 +1,6 @@
 <?php
 
-namespace SeuNome\Ui\Laravel\Facades;
+namespace Go\Ui\Laravel\Facades;
 
 use Illuminate\Support\Facades\Facade;
 
@@ -8,6 +8,6 @@ final class UI extends Facade
 {
     protected static function getFacadeAccessor()
     {
-        return \SeuNome\Ui\UI::class;
+        return \Go\Ui\UI::class;
     }
 }
